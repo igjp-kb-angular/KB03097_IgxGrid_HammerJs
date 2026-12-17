@@ -1,27 +1,28 @@
-# IgniteuiAngularHammerjs
+# Hammer.js 実行時エラーの解決方法
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 7.3.10.
+Ignite UI for Angular の IgxGrid を表示するアプリケーションで、Hammer.js の参照を追加して、実行時エラー `ReferenceError: Hammer is not defined` を解決するサンプルです。
+Ignite UI for Angular のこの版 (7.3.20) は、タッチジェスチャのために Hammer.js を利用します。
+そのため、`hammerjs` パッケージをインストールして、アプリケーションの先頭で `import 'hammerjs';` を実行しておく必要があります。
 
-## Development server
+詳しい解説は、KB 記事「[Hammer.js 実行時エラーの解決方法](https://kb.jp.infragistics.com/?p=3097)」を参照してください。
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+このサンプルは、記事の作成時点の版 (Angular 7、Ignite UI for Angular 7.3.20) のまま保存してあります。
 
-## Code scaffolding
+## ポイント
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- [src/main.ts](src/main.ts): 先頭の `import 'hammerjs';` で Hammer.js を読み込んでいます。
+- [package.json](package.json): 依存関係に `hammerjs` と `@types/hammerjs` を追加しています。
+- [src/app/app.component.html](src/app/app.component.html): Hammer.js を必要とする IgxGrid を配置しています。
 
-## Build
+## 実行方法
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+Node.js と npm が必要です。`package.json` の `scripts` にある `npm start` で実行できます。
 
-## Running unit tests
+```powershell
+npm install
+npm start
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## ライセンス
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+このリポジトリは Unlicense で公開されています。詳細は [LICENSE](LICENSE) を参照してください。

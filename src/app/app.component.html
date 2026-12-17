@@ -1,0 +1,10 @@
+<igx-grid #grid1
+  [data]="data"
+  [primaryKey]="'ID'"
+  [width]="'917px'" [height]="'334px'"
+  [displayDensity]="'compact'">
+    <igx-column *ngFor="let c of columns"
+          [field]="c.field"
+          [header]="c.headerText">
+    </igx-column>
+</igx-grid>
